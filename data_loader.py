@@ -31,7 +31,7 @@ def load_video(path: str) -> list[Video]:
         reader = csv.DictReader(file)
         videos: list[Video] = []
 
-        for row in enumerate(reader, start=2):
+        for _, row in enumerate(reader, start=2):
             title = (row.get("title") or "").strip()
             ctr = float(row.get("ctr") or 0)
             retention_rate = float(row.get("retention_rate") or 0)
